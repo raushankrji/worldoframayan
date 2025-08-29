@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World of Ramayana - The Eternal Epic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .character-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: linear-gradient(145deg, #2d3748, #4a5568);
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .timeline-item {
+            border-left: 3px solid #d69e2e;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #d69e2e;
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: #d69e2e;
+            opacity: 0.3;
+            position: absolute;
+            top: -2rem;
+            left: -1rem;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d69e2e;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-black bg-opacity-90 backdrop-blur-sm z-50 py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-yellow-600 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-lotus text-white text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white font-playfair">World of Ramayana</h1>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-yellow-400 transition">Home</a>
+                <a href="#about" class="nav-link text-white hover:text-yellow-400 transition">About</a>
+                <a href="#characters" class="nav-link text-white hover:text-yellow-400 transition">Characters</a>
+                <a href="#story" class="nav-link text-white hover:text-yellow-400 transition">Story</a>
+                <a href="#teachings" class="nav-link text-white hover:text-yellow-400 transition">Teachings</a>
+                <a href="#gallery" class="nav-link text-white hover:text-yellow-400 transition">Gallery</a>
+            </div>
+            
+            <button class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center pt-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="bg-black bg-opacity-50 backdrop-blur-sm p-12 rounded-2xl max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 font-playfair animate-pulse">
+                    The Eternal Journey of <span class="text-yellow-400">Dharma</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-8 leading-relaxed">
+                    Discover the timeless wisdom and divine adventure of Lord Rama's epic journey through the ancient lands of Ayodhya, Lanka, and beyond.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition transform hover:scale-105">
+                        Begin the Journey
+                    </button>
+                    <button class="border-2 border-yellow-600 text-yellow-400 hover:bg-yellow-600 hover:text-white px-8 py-4 rounded-full font-semibold text-lg transition">
+                        Explore Characters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 font-playfair">The Divine Epic</h2>
+                <div class="w-24 h-1 bg-yellow-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Ramayana is not just a story; it's a spiritual journey that has guided millions for centuries through its profound teachings and divine lessons.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://placehold.co/600x400" alt="Ancient palm leaf manuscript of Ramayana with Sanskrit text and gold leaf decorations" class="rounded-2xl shadow-2xl" onerror="this.style.display='none'">
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-white mb-6 font-playfair">Wisdom Through Ages</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        Composed by the sage Valmiki, Ramayana is one of the two major Sanskrit epics of ancient India. It narrates the life of Rama, the prince of Ayodhya, and his divine mission to restore dharma in the world.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        The epic consists of 24,000 verses divided into seven books and contains teachings about ideal relationships, duty, righteousness, and the ultimate victory of good over evil.
+                    </p>
+                    <div class="mt-8 grid grid-cols-2 gap-6">
+                        <div class="text-center p-6 bg-gray-800 rounded-xl">
+                            <div class="text-3xl text-yellow-400 font-bold mb-2">24K</div>
+                            <div class="text-gray-300">Verses</div>
+                        </div>
+                        <div class="text-center p-6 bg-gray-800 rounded-xl">
+                            <div class="text-3xl text-yellow-400 font-bold mb-2">7</div>
+                            <div class="text-gray-300">Books</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 font-playfair">Divine Characters</h2>
+                <div class="w-24 h-1 bg-yellow-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Meet the celestial beings and noble souls who shaped the destiny of the epic journey.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Rama -->
+                <div class="character-card rounded-2xl p-6 text-center group">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-yellow-600 group-hover:border-yellow-400 transition">
+                        <img src="https://placehold.co/256x256" alt="Lord Rama with blue skin wearing royal attire holding bow and arrow with divine aura" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Lord Rama</h3>
+                    <p class="text-yellow-400 mb-4">Seventh Avatar of Vishnu</p>
+                    <p class="text-gray-300 text-sm">The ideal king, devoted husband, and embodiment of righteousness who exemplifies dharma in every aspect of life.</p>
+                </div>
+
+                <!-- Sita -->
+                <div class="character-card rounded-2xl p-6 text-center group">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-yellow-600 group-hover:border-yellow-400 transition">
+                        <img src="https://placehold.co/256x256" alt="Goddess Sita in golden silk sari with divine glow and lotus flowers around her" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Goddess Sita</h3>
+                    <p class="text-yellow-400 mb-4">Avatar of Lakshmi</p>
+                    <p class="text-gray-300 text-sm">The epitome of purity, devotion, and strength who represents the ideal wife and woman of substance.</p>
+                </div>
+
+                <!-- Hanuman -->
+                <div class="character-card rounded-2xl p-6 text-center group">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-yellow-600 group-hover:border-yellow-400 transition">
+                        <img src="https://placehold.co/256x256" alt="Lord Hanuman with monkey face displaying immense strength and devotion with mountain in background" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Lord Hanuman</h3>
+                    <p class="text-yellow-400 mb-4">Son of Vayu</p>
+                    <p class="text-gray-300 text-sm">The embodiment of devotion, strength, and loyalty who played a crucial role in Rama's victory over evil.</p>
+                </div>
+
+                <!-- Ravana -->
+                <div class="character-card rounded-2xl p-6 text-center group">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-yellow-600 group-hover:border-yellow-400 transition">
+                        <img src="https://placehold.co/256x256" alt="Demon king Ravana with ten heads and twenty arms sitting on golden throne with fierce expression" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Ravana</h3>
+                    <p class="text-yellow-400 mb-4">King of Lanka</p>
+                    <p class="text-gray-300 text-sm">The learned but arrogant demon king whose downfall teaches the consequences of ego and desire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Timeline -->
+    <section id="story" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 font-playfair">The Epic Journey</h2>
+                <div class="w-24 h-1 bg-yellow-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Follow the divine path of righteousness through the seven books of Ramayana.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-12">
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Bala Kanda</h3>
+                    <p class="text-gray-300">The birth of Rama, his childhood, and his marriage to Sita through the breaking of Shiva's bow.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Ayodhya Kanda</h3>
+                    <p class="text-gray-300">Rama's exile to the forest for fourteen years upon Kaikeyi's request and Dasharatha's subsequent death.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Aranya Kanda</h3>
+                    <p class="text-gray-300">Life in the forest, the kidnapping of Sita by Ravana, and the search for her begins.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Kishkindha Kanda</h3>
+                    <p class="text-gray-300">Rama's meeting with Hanuman and the monkey army, and the search for Sita intensifies.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Sundara Kanda</h3>
+                    <p class="text-gray-300">Hanuman's journey to Lanka, finding Sita, and setting Lanka on fire before returning.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Yuddha Kanda</h3>
+                    <p class="text-gray-300">The great war between Rama and Ravana, the victory of good over evil, and Sita's rescue.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Uttara Kanda</h3>
+                    <p class="text-gray-300">Rama's coronation as king of Ayodhya, Sita's exile, and the birth of their twin sons.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachings Section -->
+    <section id="teachings" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 font-playfair">Eternal Teachings</h2>
+                <div class="w-24 h-1 bg-yellow-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Timeless wisdom that continues to guide humanity toward righteousness and spiritual growth.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 p-8 rounded-2xl relative">
+                    <div class="quote-mark">"</div>
+                    <h3 class="text-xl font-bold text-yellow-400 mb-4">Dharma Above All</h3>
+                    <p class="text-gray-300">Rama's unwavering commitment to righteousness teaches us to uphold moral values even in the face of personal sacrifice.</p>
+                </div>
+
+                <div class="bg-gray-900 p-8 rounded-2xl relative">
+                    <div class="quote-mark">"</div>
+                    <h3 class="text-xl font-bold text-yellow-400 mb-4">Devotion & Loyalty</h3>
+                    <p class="text-gray-300">Hanuman's selfless service demonstrates the power of pure devotion and unwavering loyalty to a righteous cause.</p>
+                </div>
+
+                <div class="bg-gray-900 p-8 rounded-2xl relative">
+                    <div class="quote-mark">"</div>
+                    <h3 class="text-xl font-bold text-yellow-400 mb-4">Victory of Good</h3>
+                    <p class="text-gray-300">The epic symbolizes the ultimate triumph of virtue over vice, reminding us that righteousness always prevails.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 font-playfair">Divine Gallery</h2>
+                <div class="w-24 h-1 bg-yellow-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Visual journey through the sacred landscapes and divine moments of Ramayana.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Ancient city of Ayodhya with golden palaces and temples during sunrise" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Dense forest of Dandaka with mystical atmosphere and divine beings" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Golden city of Lanka with floating palaces and demon guards" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Rama breaking the divine bow of Shiva during Sita swayamvara" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Hanuman flying across the ocean with mountain in his hand" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Final battle between Rama and Ravana with divine weapons and armies" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Rama Rajya - the ideal kingdom with happy citizens and prosperity" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+                <div class="gallery-item rounded-xl overflow-hidden">
+                    <img src="https://placehold.co/400x300" alt="Divine reunion of Rama and Sita after the great war" class="w-full h-48 object-cover" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-yellow-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-lotus text-white text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white">World of Ramayana</h2>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Exploring the divine journey of righteousness, devotion, and the eternal victory of good over evil.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-yellow-400 hover:bg-yellow-600 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-yellow-400 hover:bg-yellow-600 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-yellow-400 hover:bg-yellow-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-yellow-400 transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-yellow-400 transition">About Ramayana</a></li>
+                        <li><a href="#characters" class="text-gray-400 hover:text-yellow-400 transition">Characters</a></li>
+                        <li><a href="#story" class="text-gray-400 hover:text-yellow-400 transition">Story Timeline</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Sacred Texts</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Audio Recitals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Video Documentaries</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Scholarly Articles</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6">Subscribe</h3>
+                    <p class="text-gray-400 mb-4">Stay updated with new content and teachings</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-yellow-600 w-full">
+                        <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">© 2024 World of Ramayana. All rights reserved. | Created with devotion and respect for the eternal epic.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle (would need more implementation)
+        const menuBtn = document.querySelector('button');
+        menuBtn.addEventListener('click', () => {
+            alert('Mobile menu functionality would be implemented here');
+        });
+
+        // Character card animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.character-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वर्ल्ड ऑफ रामायण - कस्टमाइज़ेशन गाइड</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Hind', sans-serif;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: #e2e8f0;
+        }
+        
+        .hindi-font {
+            font-family: 'Hind', sans-serif;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            border-left: 4px solid #d69e2e;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        
+        .customization-card {
+            background: linear-gradient(145deg, #2d3748, #4a5568);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .customization-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-6 py-12">
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">वर्ल्ड ऑफ रामायण - कस्टमाइज़ेशन गाइड</h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                अपनी रामायण वेबसाइट को आसानी से कस्टमाइज़ करने के लिए यह गाइड देखें
+            </p>
+        </header>
+
+        <!-- रंग योजना बदलना -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-8 text-center">1. रंग योजना बदलना</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">मुख्य रंग बदलें</h3>
+                    <p class="text-gray-300 mb-4">CSS में इन वेरिएबल्स को बदलें:</p>
+                    <div class="code-block">
+/* पीला/गोल्डन थीम (मौजूदा) */
+:root {
+    --primary-color: #d69e2e;
+    --secondary-color: #1a202c;
+    --text-color: #e2e8f0;
+}
+                    </div>
+                    <div class="code-block mt-4">
+/* लाल/भगवा थीम */
+:root {
+    --primary-color: #dc2626;
+    --secondary-color: #7f1d1d;
+    --text-color: #fef2f2;
+}
+                    </div>
+                </div>
+
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">बैकग्राउंड ग्रेडिएंट</h3>
+                    <p class="text-gray-300 mb-4">बैकग्राउंड ग्रेडिएंट बदलें:</p>
+                    <div class="code-block">
+/* मौजूदा ग्रेडिएंट */
+background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+
+/* नया ग्रेडिएंट */
+background: linear-gradient(135deg, #2c1a20 0%, #482d37 100%);
+                    </div>
+                </div>
+
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">टेलविंड कलर क्लासेज</h3>
+                    <p class="text-gray-300 mb-4">HTML में सीधे कलर क्लासेज बदलें:</p>
+                    <div class="code-block">
+<!-- मौजूदा -->
+class="bg-yellow-600 text-yellow-400"
+
+<!-- नया -->
+class="bg-red-600 text-red-400"
+class="bg-blue-600 text-blue-400"
+class="bg-green-600 text-green-400"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- सामग्री संशोधित करना -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-8 text-center">2. सामग्री संशोधित करना</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">टेक्स्ट कंटेंट बदलें</h3>
+                    <p class="text-gray-300 mb-4">HTML फाइल में इन सेक्शन्स को ढूंढें और बदलें:</p>
+                    <div class="code-block">
+<!-- हीरो सेक्शन -->
+<h1 class="text-5xl md:text-7xl font-bold text-white">
+    The Eternal Journey of Dharma
+</h1>
+<p class="text-xl md:text-2xl text-gray-200">
+    Discover the timeless wisdom...
+</p>
+
+<!-- हिंदी संस्करण -->
+<h1 class="text-5xl md:text-7xl font-bold text-white">
+    धर्म की शाश्वत यात्रा
+</h1>
+<p class="text-xl md:text-2xl text-gray-200">
+    भगवान राम की दिव्य यात्रा की कालातीत ज्ञान...
+</p>
+                    </div>
+                </div>
+
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">कैरेक्टर डिटेल्स बदलें</h3>
+                    <p class="text-gray-300 mb-4">कैरेक्टर कार्ड्स को मॉडिफाई करें:</p>
+                    <div class="code-block">
+<!-- मौजूदा कैरेक्टर -->
+<div class="character-card">
+    <img src="image-url" alt="Lord Rama">
+    <h3>Lord Rama</h3>
+    <p>Seventh Avatar of Vishnu</p>
+    <p>Description here...</p>
+</div>
+
+<!-- हिंदी संस्करण -->
+<div class="character-card">
+    <img src="image-url" alt="भगवान राम">
+    <h3>भगवान राम</h3>
+    <p>विष्णु के सातवें अवतार</p>
+    <p>विवरण यहाँ...</p>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- नई फीचर्स जोड़ना -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-8 text-center">3. नई फीचर्स जोड़ना</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">ऑडियो रिसाइटल सेक्शन</h3>
+                    <div class="code-block">
+<!-- ऑडियो प्लेयर जोड़ें -->
+<div class="bg-gray-800 p-6 rounded-xl">
+    <h4 class="text-xl text-yellow-400 mb-4">श्लोक का पाठ</h4>
+    <audio controls class="w-full mb-4">
+        <source src="audio-file.mp3" type="audio/mpeg">
+    </audio>
+    <p class="text-gray-300">रामायण के दिव्य श्लोकों का मधुर पाठ</p>
+</div>
+                    </div>
+                </div>
+
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">इंटरेक्टिव टाइमलाइन</h3>
+                    <div class="code-block">
+<!-- इंटरेक्टिव टाइमलाइन -->
+<div class="interactive-timeline">
+    <div class="timeline-item" onclick="showDetails('bala-kanda')">
+        <h4>बाल काण्ड</h4>
+        <p>राम का जन्म और बचपन</p>
+    </div>
+    <!-- और आइटम्स -->
+</div>
+
+<script>
+function showDetails(section) {
+    // डिटेल्स दिखाने का कोड
+}
+</script>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- इमेज कस्टमाइजेशन -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-8 text-center">4. इमेजेज कस्टमाइज़ करना</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">अपनी इमेजेज जोड़ें</h3>
+                    <div class="code-block">
+<!-- मौजूदा इमेज टैग -->
+<img src="https://placehold.co/600x400" 
+     alt="Ancient palm leaf manuscript" 
+     class="rounded-2xl shadow-2xl"
+     onerror="this.style.display='none'">
+
+<!-- अपनी इमेज के साथ -->
+<img src="your-image-path.jpg" 
+     alt="रामायण की प्राचीन पांडुलिपि"
+     class="rounded-2xl shadow-2xl"
+     onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">इमेज गैलरी स्लाइडर</h3>
+                    <div class="code-block">
+// सिंपल इमेज स्लाइडर जोड़ें
+const gallerySlider = {
+    images: ['img1.jpg', 'img2.jpg', 'img3.jpg'],
+    currentIndex: 0,
+    
+    nextImage() {
+        this.currentIndex = (this.currentIndex + 1) % this.images.length;
+        this.updateSlider();
+    },
+    
+    updateSlider() {
+        document.getElementById('slider-image').src = this.images[this.currentIndex];
+    }
+};
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- लेआउट मॉडिफिकेशन -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-8 text-center">5. लेआउट बदलना</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">सेक्शन ऑर्डर बदलें</h3>
+                    <div class="code-block">
+<!-- मौजूदा ऑर्डर -->
+<section id="home">...</section>
+<section id="about">...</section>
+<section id="characters">...</section>
+
+<!-- नया ऑर्डर -->
+<section id="home">...</section>
+<section id="characters">...</section>
+<section id="about">...</section>
+                    </div>
+                </div>
+
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">रिस्पॉन्सिव डिज़ाइन</h3>
+                    <div class="code-block">
+/* मोबाइल व्यू के लिए स्टाइलिंग */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem !important;
+    }
+    
+    .character-card {
+        margin-bottom: 2rem;
+    }
+    
+    .timeline-item {
+        padding-left: 1rem;
+    }
+}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- क्विक स्टार्ट गाइड -->
+        <section class="bg-yellow-600 bg-opacity-20 p-8 rounded-2xl">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-6 text-center">क्विक स्टार्ट गाइड</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">सबसे पहले करें:</h3>
+                    <ul class="text-gray-300 space-y-2">
+                        <li>1. अपनी इमेजेज फोल्डर तैयार करें</li>
+                        <li>2. मुख्य रंग योजना तय करें</li>
+                        <li>3. कंटेंट हिंदी में ट्रांसलेट करें</li>
+                        <li>4. नेविगेशन मेनू अपडेट करें</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">टिप्स:</h3>
+                    <ul class="text-gray-300 space-y-2">
+                        <li>• छोटे-छोटे बदलाव करके टेस्ट करें</li>
+                        <li>• मोबाइल व्यू हमेशा चेक करें</li>
+                        <li>• इमेजेज का साइज़ ऑप्टिमाइज़ करें</li>
+                        <li>• बैकअप ज़रूर रखें</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- कॉपी-पेस्ट के लिए कोड स्निपेट्स -->
+        <section class="mt-16">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-8 text-center">रैडी-टू-यूज़ कोड स्निपेट्स</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">हिंदी फॉन्ट इंटीग्रेशन</h3>
+                    <div class="code-block">
+/* Google Fonts में हिंदी फॉन्ट */
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap');
+
+.body {
+    font-family: 'Hind', sans-serif;
+}
+
+.hindi-text {
+    font-family: 'Hind', sans-serif;
+    font-weight: 400;
+}
+                    </div>
+                </div>
+
+                <div class="customization-card">
+                    <h3 class="text-xl font-bold text-white mb-4">सिंपल कलर चेंजर</h3>
+                    <div class="code-block">
+// थीम चेंजर बटन
+const themeChanger = {
+    themes: ['golden', 'saffron', 'blue'],
+    currentTheme: 0,
+    
+    changeTheme() {
+        this.currentTheme = (this.currentTheme + 1) % this.themes.length;
+        document.body.setAttribute('data-theme', this.themes[this.currentTheme]);
+    }
+};
+
+// CSS में
+[data-theme="golden"] { --primary-color: #d69e2e; }
+[data-theme="saffron"] { --primary-color: #f97316; }
+[data-theme="blue"] { --primary-color: #3b82f6; }
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="bg-black py-8 text-center">
+        <p class="text-gray-400">© 2024 वर्ल्ड ऑफ रामायण - कस्टमाइज़ेशन गाइड</p>
+    </footer>
+
+    <script>
+        // स्मूथ स्क्रॉलिंग
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // कोड ब्लॉक कॉपी फंक्शन
+        document.querySelectorAll('.code-block').forEach(block => {
+            block.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = this.style.background;
+                    this.style.background = '#10b981';
+                    setTimeout(() => {
+                        this.style.background = original;
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
